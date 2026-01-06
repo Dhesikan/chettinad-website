@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Chettinad Palace</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8b0000;
+            --secondary: #ffd700;
+            --accent: #228b22;
+            --light: #fff8dc;
+            --dark: #5a0000;
+            --success: #228b22;
+            --danger: #b22222;
+            --sidebar: #2c3e50;
+            --warning: #ff9800;
+        }
+
+        /* Login Page Styles */
+        .login-page {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-decoration::before {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--secondary);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+            opacity: 0.1;
+        }
+
+        .bg-decoration::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: var(--secondary);
+            border-radius: 50%;
+            bottom: -30px;
+            left: -30px;
+            opacity: 0.1;
+        }
+
+        .login-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-header i {
+            color: var(--secondary);
+            margin-right: 15px;
+            font-size: 2.2rem;
+        }
+
+        .login-body {
+            padding: 2.5rem 2rem;
+        }
+
+        .access-code {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            padding: 1.2rem;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: #6b0000;
+            transform: translateY(-3px);
+        }
+
+        .error-message {
+            background-color: #fde8e8;
+            color: #b22222;
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message {
+            background-color: #e6f7ee;
+            color: #228b22;
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        .info-message {
+            background-color: #e8f4fd;
+            color: #1976d2;
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .security-notice {
+            margin-top: 2rem;
+            padding: 1.2rem;
+            background-color: #e6f7ee;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .otp-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .otp-input.error {
+            border-color: var(--danger);
+            background-color: #fde8e8;
+        }
+
+        .timer {
+            text-align: center;
+            color: var(--primary);
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .demo-otp-display {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        /* Admin Panel Styles */
+        .admin-container {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar);
+            color: white;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            text-align: center;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-header i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-nav {
+            background-color: white;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .logout-btn {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 1rem;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .content {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .icon-1 { background-color: var(--primary); }
+        .icon-2 { background-color: var(--accent); }
+        .icon-3 { background-color: var(--secondary); color: var(--primary) !important; }
+        .icon-4 { background-color: #9b59b6; }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .admin-email-notice {
+            background: #e8f4fd;
+            border-left: 4px solid #2196F3;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-page" id="login-page">
+        <div class="bg-decoration"></div>
+        
+        <div class="login-container">
+            <div class="login-header">
+                <h1><i class="fas fa-utensils"></i> Chettinad Palace</h1>
+                <p>Admin Access Portal</p>
+            </div>
+            <div class="login-body">
+                <!-- Step 1: Password -->
+                <div class="step active" id="step1">
+                    <div class="access-code">
+                        <i class="fas fa-info-circle"></i> 
+                        <span>Enter admin password to receive OTP</span>
+                    </div>
+                    
+                    <div class="error-message" id="error-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span id="error-text">Invalid password</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-key"></i> Admin Password
+                        </label>
+                        <input type="password" id="password" class="form-control" 
+                               placeholder="Enter admin password" required value="chettinad2024">
+                    </div>
+                    
+                    <button class="btn" onclick="verifyPassword()" id="password-btn">
+                        <i class="fas fa-lock-open"></i> Verify & Send OTP
+                    </button>
+                    
+                    <div class="admin-email-notice">
+                        <i class="fas fa-envelope"></i>
+                        <strong>OTP will be sent to: dhesikan08@gmail.com</strong>
+                    </div>
+                </div>
+
+                <!-- Step 2: OTP Sent - Auto redirects to OTP entry -->
+                <div class="step" id="step2">
+                    <div class="access-code">
+                        <i class="fas fa-paper-plane"></i> 
+                        <span>OTP sent to registered email address</span>
+                    </div>
+                    
+                    <div class="success-message" id="success-message">
+                        <i class="fas fa-check-circle"></i>
+                        <span>OTP sent successfully to dhesikan08@gmail.com</span>
+                    </div>
+
+                    <!-- Demo OTP Display -->
+                    <div class="demo-otp-display" id="demo-otp-display">
+                        <strong>Demo OTP (for testing):</strong>
+                        <div style="font-size: 2rem; color: var(--primary); font-weight: bold; margin: 10px 0;" id="demo-otp"></div>
+                        <small>In production, this OTP would be sent to your email</small>
+                    </div>
+
+                    <div class="timer" id="timer">OTP expires in: 10:00</div>
+                    
+                    <!-- Auto-redirect to OTP entry after 2 seconds -->
+                    <div class="info-message">
+                        <i class="fas fa-sync fa-spin"></i>
+                        <span>Redirecting to OTP entry...</span>
+                    </div>
+                </div>
+
+                <!-- Step 3: Enter OTP -->
+                <div class="step" id="step3">
+                    <div class="access-code">
+                        <i class="fas fa-mobile-alt"></i> 
+                        <span>Enter the 6-digit OTP received on your email</span>
+                    </div>
+                    
+                    <div class="error-message" id="otp-error-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span id="otp-error-text">Invalid OTP. Please try again.</span>
+                    </div>
+                    
+                    <div class="otp-inputs">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 1)">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 2)">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 3)">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 4)">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 5)">
+                        <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 6)">
+                    </div>
+                    
+                    <button class="btn" onclick="verifyOTP()" style="background: var(--accent);">
+                        <i class="fas fa-check"></i> Verify OTP & Access
+                    </button>
+                    
+                    <button class="btn" onclick="resendOTP()" style="margin-top: 10px; background: var(--warning);">
+                        <i class="fas fa-redo"></i> Resend OTP
+                    </button>
+                </div>
+                
+                <div class="security-notice">
+                    <h4><i class="fas fa-shield-alt"></i> Security Notice</h4>
+                    <p>This portal is for authorized personnel only. All access attempts are logged and monitored.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-container" id="admin-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-utensils"></i> Chettinad Palace</h2>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-utensils"></i> Menu Management</a></li>
+                    <li><a href="#"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+                    <li><a href="#"><i class="fas fa-receipt"></i> Bill Verification</a></li>
+                    <li><a href="#"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Back to Home</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="top-nav">
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Admin">
+                    <span>Administrator</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="page-header">
+                    <h1 class="page-title">Admin Dashboard</h1>
+                    <div class="last-update">Last updated: Just now</div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon icon-1">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>24</h3>
+                            <p>Menu Items</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-2">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>156</h3>
+                            <p>Today's Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-3">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Biryani</h3>
+                            <p>Popular Item</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-4">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>₹42,850</h3>
+                            <p>Today's Revenue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Orders</h2>
+                        <button class="btn" style="width: auto; padding: 0.5rem 1rem;">View All</button>
+                    </div>
+                    <div class="card-body">
+                        <p>Order management system will be displayed here...</p>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Quick Actions</h2>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <button class="btn" style="width: auto;">
+                                <i class="fas fa-plus"></i> Add Menu Item
+                            </button>
+                            <button class="btn" style="width: auto; background: var(--accent);">
+                                <i class="fas fa-eye"></i> View Orders
+                            </button>
+                            <button class="btn" style="width: auto; background: var(--warning);">
+                                <i class="fas fa-receipt"></i> Verify Bill
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const ADMIN_PASSWORD = "chettinad2024";
+        const ADMIN_EMAIL = "dhesikan08@gmail.com";
+
+        // Self-contained EmailJS implementation
+        class EmailJSWrapper {
+            constructor(publicKey) {
+                this.publicKey = publicKey;
+                this.baseURL = 'https://api.emailjs.com/api/v1.0/email/send';
+            }
+
+            async send(serviceId, templateId, templateParams) {
+                const data = {
+                    service_id: serviceId,
+                    template_id: templateId,
+                    user_id: this.publicKey,
+                    template_params: templateParams
+                };
+
+                try {
+                    const response = await fetch(this.baseURL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(`HTTP ${response.status}: ${errorText}`);
+                    }
+
+                    return { status: response.status, text: 'Email sent successfully' };
+                } catch (error) {
+                    throw error;
+                }
+            }
+        }
+
+        // Initialize EmailJS
+        const emailjs = new EmailJSWrapper('lfbRx6IrD4UqwUSD2');
+
+        let currentOTP = "";
+        let otpExpiry = null;
+        let timerInterval = null;
+
+        // Check authentication on page load
+        function checkAuth() {
+            const auth = localStorage.getItem('chettinad_admin_auth');
+            const authTime = localStorage.getItem('chettinad_auth_time');
+            
+            if (auth === 'authenticated' && authTime) {
+                const now = new Date().getTime();
+                const authTimestamp = parseInt(authTime);
+                
+                // Check if authentication is within 2 hours
+                if (now - authTimestamp < 2 * 60 * 60 * 1000) {
+                    showAdminPanel();
+                    return;
+                }
+            }
+            
+            // Clear expired authentication
+            localStorage.removeItem('chettinad_admin_auth');
+            localStorage.removeItem('chettinad_auth_time');
+            showLoginPage();
+        }
+
+        function showLoginPage() {
+            document.getElementById('login-page').style.display = 'flex';
+            document.getElementById('admin-container').style.display = 'none';
+            resetLogin();
+        }
+
+        function showAdminPanel() {
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('admin-container').style.display = 'flex';
+        }
+
+        function resetLogin() {
+            showStep(1);
+            currentOTP = "";
+            otpExpiry = null;
+            clearInterval(timerInterval);
+            document.getElementById('password').value = ADMIN_PASSWORD;
+            document.querySelectorAll('.otp-input').forEach(input => {
+                input.value = '';
+                input.classList.remove('error');
+            });
+            document.getElementById('otp-error-message').style.display = 'none';
+        }
+
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('success-message').style.display = 'none';
+            document.getElementById('otp-error-message').style.display = 'none';
+        }
+
+        // Step 1: Verify Password
+        async function verifyPassword() {
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('password-btn');
+            
+            if (password === ADMIN_PASSWORD) {
+                btn.innerHTML = '<div class="loading"></div> Sending OTP...';
+                btn.disabled = true;
+                
+                try {
+                    // Generate OTP
+                    currentOTP = Math.floor(100000 + Math.random() * 900000).toString();
+                    
+                    // Try to send OTP via EmailJS with multiple variable combinations
+                    const templateParams = {
+                        // Standard variables
+                        to_email: ADMIN_EMAIL,
+                        otp_code: currentOTP,
+                        restaurant_name: 'Chettinad Palace',
+                        expiry_time: '10 minutes',
+                        // Alternative variable names to avoid 422
+                        email: ADMIN_EMAIL,
+                        otp: currentOTP,
+                        code: currentOTP,
+                        name: 'Chettinad Palace',
+                        time: '10 minutes'
+                    };
+
+                    const response = await emailjs.send(
+                        'Chettinad Palace OTP',
+                        'template_p6h3nkt',
+                        templateParams
+                    );
+
+                    if (response.status === 200) {
+                        document.getElementById('success-message').style.display = 'flex';
+                        document.getElementById('demo-otp-display').style.display = 'none';
+                    }
+                    
+                } catch (error) {
+                    console.log('Email service error (showing demo OTP):', error.message);
+                    // Show demo OTP for testing
+                    document.getElementById('demo-otp').textContent = currentOTP;
+                    document.getElementById('demo-otp-display').style.display = 'block';
+                }
+
+                // Always proceed to show OTP (for demo purposes)
+                otpExpiry = new Date(Date.now() + 10 * 60 * 1000);
+                startTimer();
+                showStep(2);
+                
+                // Auto-redirect to OTP entry after 2 seconds
+                setTimeout(() => {
+                    showStep(3);
+                }, 2000);
+                
+                btn.innerHTML = '<i class="fas fa-lock-open"></i> Verify & Send OTP';
+                btn.disabled = false;
+            } else {
+                document.getElementById('error-text').textContent = 'Invalid password';
+                document.getElementById('error-message').style.display = 'flex';
+            }
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                const now = new Date();
+                const diff = otpExpiry - now;
+                
+                if (diff <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timer').textContent = "OTP expired!";
+                    document.getElementById('timer').style.color = "var(--danger)";
+                    return;
+                }
+                
+                const minutes = Math.floor(diff / 60000);
+                const seconds = Math.floor((diff % 60000) / 1000);
+                document.getElementById('timer').textContent = `OTP expires in: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function moveToNext(input, nextIndex) {
+            if (input.value.length === 1) {
+                const nextInput = document.querySelector(`.otp-input:nth-child(${nextIndex + 1})`);
+                if (nextInput) nextInput.focus();
+            }
+        }
+
+        // Step 3: Verify OTP
+        function verifyOTP() {
+            const otpInputs = document.querySelectorAll('.otp-input');
+            const enteredOTP = Array.from(otpInputs).map(input => input.value).join('');
+            
+            // Clear previous error states
+            otpInputs.forEach(input => input.classList.remove('error'));
+            document.getElementById('otp-error-message').style.display = 'none';
+            
+            if (enteredOTP.length !== 6) {
+                document.getElementById('otp-error-text').textContent = 'Please enter all 6 digits';
+                document.getElementById('otp-error-message').style.display = 'flex';
+                return;
+            }
+            
+            const now = new Date();
+            if (now > otpExpiry) {
+                document.getElementById('otp-error-text').textContent = 'OTP has expired. Please request a new one.';
+                document.getElementById('otp-error-message').style.display = 'flex';
+                return;
+            }
+            
+            if (enteredOTP === currentOTP) {
+                // Authentication successful
+                localStorage.setItem('chettinad_admin_auth', 'authenticated');
+                localStorage.setItem('chettinad_auth_time', new Date().getTime().toString());
+                showAdminPanel();
+            } else {
+                // Show error with shake animation
+                document.getElementById('otp-error-text').textContent = 'Invalid OTP. Please check and try again.';
+                document.getElementById('otp-error-message').style.display = 'flex';
+                otpInputs.forEach(input => input.classList.add('error', 'shake'));
+                
+                // Remove shake animation after it completes
+                setTimeout(() => {
+                    otpInputs.forEach(input => input.classList.remove('shake'));
+                }, 500);
+            }
+        }
+
+        async function resendOTP() {
+            try {
+                // Generate new OTP
+                currentOTP = Math.floor(100000 + Math.random() * 900000).toString();
+                
+                const templateParams = {
+                    to_email: ADMIN_EMAIL,
+                    otp_code: currentOTP,
+                    restaurant_name: 'Chettinad Palace',
+                    expiry_time: '10 minutes',
+                    email: ADMIN_EMAIL,
+                    otp: currentOTP
+                };
+
+                await emailjs.send(
+                    'Chettinad Palace OTP',
+                    'template_p6h3nkt',
+                    templateParams
+                );
+
+                document.getElementById('demo-otp-display').style.display = 'none';
+                
+            } catch (error) {
+                console.log('Resend error (showing demo OTP):', error.message);
+                document.getElementById('demo-otp').textContent = currentOTP;
+                document.getElementById('demo-otp-display').style.display = 'block';
+            }
+
+            otpExpiry = new Date(Date.now() + 10 * 60 * 1000);
+            startTimer();
+            document.querySelectorAll('.otp-input').forEach(input => {
+                input.value = '';
+                input.classList.remove('error');
+            });
+            document.getElementById('otp-error-message').style.display = 'none';
+            showStep(2);
+            
+            // Auto-redirect to OTP entry after 2 seconds
+            setTimeout(() => {
+                showStep(3);
+            }, 2000);
+        }
+
+        function logout() {
+            localStorage.removeItem('chettinad_admin_auth');
+            localStorage.removeItem('chettinad_auth_time');
+            showLoginPage();
+        }
+
+        // Auto logout after 2 hours
+        setInterval(() => {
+            const authTime = localStorage.getItem('chettinad_auth_time');
+            if (authTime) {
+                const now = new Date().getTime();
+                if (now - parseInt(authTime) > 2 * 60 * 60 * 1000) {
+                    logout();
+                }
+            }
+        }, 60000);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

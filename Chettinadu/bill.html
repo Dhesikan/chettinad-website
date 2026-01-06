@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chettinad Palace - Order Bill</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview.ico"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview-16x16.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview-180x180.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview-512x512.png"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #8b0000;
+        --secondary: #ffd700;
+        --accent: #228b22;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fffaf0 0%, #fff8dc 100%);
+        color: #333;
+        line-height: 1.6;
+        padding: 1rem;
+        min-height: 100vh;
+      }
+
+      .bill-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        border: 2px solid var(--secondary);
+      }
+
+      .bill-header {
+        background: var(--primary);
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+        position: relative;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 1rem;
+      }
+
+      .logo-img {
+        height: 100px;
+        width: auto;
+        object-fit: contain;
+      }
+
+      .restaurant-text {
+        text-align: left;
+      }
+
+      .restaurant-text h1 {
+        font-size: 2rem;
+        margin-bottom: 0.3rem;
+        color: var(--secondary);
+      }
+
+      .restaurant-text p {
+        opacity: 0.9;
+        font-size: 1rem;
+        color: white;
+      }
+
+      .order-number {
+        background: var(--secondary);
+        color: var(--primary);
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        display: inline-block;
+        margin-top: 0.8rem;
+      }
+
+      .bill-content {
+        padding: 1.5rem;
+      }
+
+      .customer-info {
+        background: #f9f9f9;
+        padding: 1.2rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid var(--primary);
+      }
+
+      .customer-info h3 {
+        color: var(--primary);
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .info-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .info-label {
+        font-weight: 600;
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .info-value {
+        font-weight: 500;
+        color: #333;
+      }
+
+      .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5rem 0;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .items-table th {
+        background: var(--primary);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+      }
+
+      .items-table td {
+        padding: 1rem;
+        border-bottom: 1px solid #eee;
+      }
+
+      .items-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .items-table tr:nth-child(even) {
+        background: #f9f9f9;
+      }
+
+      .amount-summary {
+        background: #f0f8ff;
+        padding: 1.2rem;
+        border-radius: 10px;
+        margin: 1.5rem 0;
+        border: 1px dashed #4a90e2;
+      }
+
+      .amount-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .amount-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .amount-total {
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--primary);
+      }
+
+      .payment-info {
+        background: #fff8dc;
+        padding: 1.2rem;
+        border-radius: 10px;
+        margin: 1.5rem 0;
+        border-left: 4px solid var(--secondary);
+      }
+
+      .payment-info h3 {
+        color: var(--primary);
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+      }
+
+      .footer-note {
+        text-align: center;
+        padding: 1.5rem;
+        background: var(--primary);
+        color: white;
+        margin-top: 1.5rem;
+      }
+
+      .footer-note p {
+        margin-bottom: 0.5rem;
+      }
+
+      .thank-you {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+      }
+
+      .print-btn {
+        background: var(--secondary);
+        color: var(--primary);
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin: 1rem auto;
+        display: block;
+        transition: transform 0.3s;
+        min-height: 50px;
+      }
+
+      .print-btn:hover {
+        transform: scale(1.05);
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin: 1.5rem 0;
+        flex-wrap: wrap;
+      }
+
+      .home-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: transform 0.3s;
+        min-height: 50px;
+      }
+
+      .home-btn:hover {
+        transform: scale(1.05);
+      }
+
+      /* Mobile-specific styles */
+      @media (max-width: 768px) {
+        body {
+          padding: 0.5rem;
+        }
+
+        .bill-header {
+          padding: 1rem;
+        }
+
+        .logo-container {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+        }
+
+        .logo-img {
+          height: 80px;
+        }
+
+        .restaurant-text {
+          text-align: center;
+        }
+
+        .restaurant-text h1 {
+          font-size: 1.6rem;
+        }
+
+        .restaurant-text p {
+          font-size: 0.9rem;
+        }
+
+        .order-number {
+          font-size: 1rem;
+          padding: 0.4rem 1.2rem;
+        }
+
+        .bill-content {
+          padding: 1rem;
+        }
+
+        .customer-info,
+        .payment-info {
+          padding: 1rem;
+        }
+
+        .info-grid {
+          grid-template-columns: 1fr;
+          gap: 0.8rem;
+        }
+
+        .items-table {
+          font-size: 0.85rem;
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+
+        .items-table th,
+        .items-table td {
+          padding: 0.7rem;
+        }
+
+        .amount-summary {
+          padding: 1rem;
+        }
+
+        .amount-row {
+          font-size: 0.95rem;
+        }
+
+        .amount-total {
+          font-size: 1.1rem;
+        }
+
+        .footer-note {
+          padding: 1rem;
+        }
+
+        .footer-note p {
+          font-size: 0.9rem;
+        }
+
+        .thank-you {
+          font-size: 1rem;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+          align-items: center;
+          gap: 0.8rem;
+        }
+
+        .print-btn,
+        .home-btn {
+          width: 100%;
+          max-width: 300px;
+          padding: 0.9rem 1.5rem;
+          font-size: 0.95rem;
+        }
+      }
+
+      /* Extra small devices */
+      @media (max-width: 480px) {
+        .bill-header h1 {
+          font-size: 1.4rem;
+        }
+
+        .bill-header p {
+          font-size: 0.85rem;
+        }
+
+        .logo-img {
+          height: 120px;
+        }
+
+        .order-number {
+          font-size: 0.9rem;
+        }
+
+        .customer-info h3,
+        .payment-info h3 {
+          font-size: 1.1rem;
+        }
+
+        .items-table {
+          font-size: 0.8rem;
+        }
+
+        .items-table th,
+        .items-table td {
+          padding: 0.6rem;
+        }
+
+        .amount-row {
+          font-size: 0.9rem;
+        }
+
+        .amount-total {
+          font-size: 1rem;
+        }
+
+        .footer-note p {
+          font-size: 0.85rem;
+        }
+
+        .thank-you {
+          font-size: 0.95rem;
+        }
+      }
+
+      @media print {
+        body {
+          padding: 0;
+          background: white;
+        }
+
+        .bill-container {
+          box-shadow: none;
+          border: none;
+        }
+
+        .print-btn,
+        .home-btn {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bill-container">
+      <div class="bill-header">
+        <div class="logo-container">
+          <img 
+            src="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview.png" 
+            alt="Chettinad Palace Logo" 
+            class="logo-img"
+          >
+          <div class="restaurant-text">
+            <h1>Chettinad Palace</h1>
+            <p>Authentic Tamil Nadu Cuisine</p>
+          </div>
+        </div>
+        <div class="order-number" id="order-number">Order #Loading...</div>
+      </div>
+
+      <div class="bill-content">
+        <div class="customer-info">
+          <h3><i class="fas fa-user"></i> Customer Information</h3>
+          <div class="info-grid" id="customer-info">
+            <!-- Customer info will be populated by JavaScript -->
+          </div>
+        </div>
+
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="items-table-body">
+            <!-- Items will be populated by JavaScript -->
+          </tbody>
+        </table>
+
+        <div class="amount-summary">
+          <div class="amount-row">
+            <span>Subtotal:</span>
+            <span id="subtotal">₹0.00</span>
+          </div>
+          <div class="amount-row">
+            <span>GST (5%):</span>
+            <span id="gst">₹0.00</span>
+          </div>
+          <div class="amount-row amount-total">
+            <span>Total Amount:</span>
+            <span id="total">₹0.00</span>
+          </div>
+        </div>
+
+        <div class="payment-info">
+          <h3><i class="fas fa-credit-card"></i> Payment Information</h3>
+          <div id="payment-details">
+            <!-- Payment details will be populated by JavaScript -->
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="print-btn" onclick="window.print()">
+            <i class="fas fa-print"></i> Print Bill
+          </button>
+          <a href="index.html" class="home-btn">
+            <i class="fas fa-home"></i> Back to Restaurant
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <p class="thank-you">Vanakkam! Thank you for dining with us!</p>
+        <p>Your food will be ready in 20-25 minutes</p>
+        <p>Mattu Ravi, Thanjavur, Tamil Nadu • +91 98765 43210</p>
+        <p>Please keep this bill for your records</p>
+      </div>
+    </div>
+
+    <script>
+      // Get order data from URL parameters
+      function getOrderFromURL() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderData = urlParams.get("order");
+
+        if (orderData) {
+          try {
+            return JSON.parse(decodeURIComponent(orderData));
+          } catch (e) {
+            console.error("Error parsing order data:", e);
+            return null;
+          }
+        }
+        return null;
+      }
+
+      // Load sample data if no URL parameters (for testing)
+      function getSampleOrderData() {
+        return {
+          orderNumber: "12345",
+          customerName: "Raja Kumar",
+          customerMobile: "9876543210",
+          items: [
+            { name: "Masala Dosa", quantity: 2, price: 120 },
+            { name: "Filter Coffee", quantity: 1, price: 60 },
+            { name: "Medu Vada", quantity: 1, price: 100 },
+          ],
+          subtotal: 400,
+          gst: 20,
+          total: 420,
+          orderTime: new Date().toISOString(),
+          paymentMethod: "UPI",
+          upiId: "chettinad@oksbi",
+          status: "completed",
+        };
+      }
+
+      // Populate bill with order data
+      function populateBill(order) {
+        if (!order) {
+          // Show error message
+          document.getElementById("order-number").textContent =
+            "Order Not Found";
+          document.getElementById("customer-info").innerHTML = `
+                    <div class="info-item">
+                        <span class="info-value" style="color: var(--danger);">
+                            Unable to load order details. Please check your order number.
+                        </span>
+                    </div>
+                `;
+          return;
+        }
+
+        // Order number
+        document.getElementById(
+          "order-number"
+        ).textContent = `Order #${order.orderNumber}`;
+
+        // Customer information
+        document.getElementById("customer-info").innerHTML = `
+                <div class="info-item">
+                    <span class="info-label">Customer Name</span>
+                    <span class="info-value">${order.customerName}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Mobile Number</span>
+                    <span class="info-value">${order.customerMobile}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Order Date & Time</span>
+                    <span class="info-value">${new Date(
+                      order.orderTime
+                    ).toLocaleString()}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Payment Method</span>
+                    <span class="info-value">${order.paymentMethod} (${
+          order.upiId
+        })</span>
+                </div>
+            `;
+
+        // Items table
+        const itemsTableBody = document.getElementById("items-table-body");
+        itemsTableBody.innerHTML = order.items
+          .map(
+            (item) => `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.quantity}</td>
+                    <td>₹${item.price}</td>
+                    <td>₹${(item.price * item.quantity).toFixed(2)}</td>
+                </tr>
+            `
+          )
+          .join("");
+
+        // Amount summary
+        document.getElementById(
+          "subtotal"
+        ).textContent = `₹${order.subtotal.toFixed(2)}`;
+        document.getElementById("gst").textContent = `₹${order.gst.toFixed(2)}`;
+        document.getElementById("total").textContent = `₹${order.total.toFixed(
+          2
+        )}`;
+
+        // Payment details
+        document.getElementById("payment-details").innerHTML = `
+                <p><strong>Payment Status:</strong> <span style="color: var(--accent);">✅ ${
+                  order.status.charAt(0).toUpperCase() + order.status.slice(1)
+                }</span></p>
+                <p><strong>Payment Method:</strong> ${
+                  order.paymentMethod
+                } Transfer</p>
+                <p><strong>UPI ID:</strong> ${order.upiId}</p>
+                <p><strong>Transaction Time:</strong> ${new Date(
+                  order.orderTime
+                ).toLocaleString()}</p>
+            `;
+      }
+
+      // Initialize the bill page
+      function initBillPage() {
+        const orderData = getOrderFromURL() || getSampleOrderData();
+        populateBill(orderData);
+
+        // Auto-print option (commented out - uncomment if needed)
+        // setTimeout(() => {
+        //     window.print();
+        // }, 1000);
+      }
+
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", initBillPage);
+
+      // Handle page refresh
+      window.addEventListener("beforeunload", function () {
+        // You can add any cleanup code here if needed
+      });
+    </script>
+  </body>
+</html>

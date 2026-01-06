@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chettinad Palace - Authentic Tamil Cuisine</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview.ico"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview-16x16.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview-180x180.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview-512x512.png"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #8b0000;
+        --secondary: #ffd700;
+        --accent: #228b22;
+        --light: #fff8dc;
+        --dark: #8b0000;
+        --success: #228b22;
+        --danger: #b22222;
+      }
+
+      body {
+        background-color: #fffaf0;
+        color: #333;
+        line-height: 1.6;
+        font-size: 16px;
+      }
+
+      .container {
+        width: 95%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 10px;
+      }
+
+      /* Header Styles - Mobile Optimized */
+      header {
+        background-color: var(--primary);
+        color: white;
+        padding: 0.8rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        font-size: 1.4rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Increased logo size */
+      .logo-img {
+        height: 80px; /* Increased from 40px */
+        width: auto;
+        object-fit: contain;
+      }
+
+      .logo-text {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .logo i {
+        color: var(--secondary);
+        font-size: 1.2rem;
+      }
+
+      nav {
+        flex: 1;
+        text-align: right;
+      }
+
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+
+      nav ul li {
+        margin-left: 0.8rem;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        font-size: 0.9rem;
+        padding: 0.3rem 0.5rem;
+        border-radius: 4px;
+      }
+
+      nav ul li a:hover {
+        color: var(--secondary);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .cart-icon {
+        position: relative;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: var(--secondary);
+        color: var(--primary);
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: bold;
+      }
+
+      /* Hero Section - Mobile Optimized */
+      .hero {
+        background: linear-gradient(rgba(139, 0, 0, 0.7), rgba(139, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1585937421612-70ca5d0d5f12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 3rem 0;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        line-height: 1.3;
+      }
+
+      .hero p {
+        font-size: 1rem;
+        max-width: 100%;
+        margin: 0 auto 1.5rem;
+        line-height: 1.5;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--secondary);
+        color: var(--primary);
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        text-decoration: none;
+        min-width: 140px;
+      }
+
+      .btn:hover {
+        background-color: #e6c200;
+      }
+
+      /* Menu Section - Mobile Optimized */
+      .section-title {
+        text-align: center;
+        margin: 2rem 0 1.5rem;
+        color: var(--primary);
+        position: relative;
+        font-size: 1.6rem;
+      }
+
+      .section-title:after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: var(--secondary);
+        margin: 8px auto;
+      }
+
+      .menu-categories {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+
+      .category-btn {
+        background-color: white;
+        border: 1px solid #ddd;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+
+      .category-btn.active {
+        background-color: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .menu-items {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .menu-item {
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+        border: 1px solid #ffd700;
+      }
+
+      .menu-item:hover {
+        transform: translateY(-3px);
+      }
+
+      .item-image {
+        height: 160px;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .item-details {
+        padding: 1.2rem;
+      }
+
+      .item-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+        line-height: 1.3;
+      }
+
+      .item-description {
+        color: #666;
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+        line-height: 1.4;
+      }
+
+      .item-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .item-price {
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 1.1rem;
+      }
+
+      .add-to-cart {
+        background-color: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 0.6rem 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        font-size: 0.9rem;
+        min-width: 100px;
+      }
+
+      .add-to-cart:hover {
+        background-color: #1e7a1e;
+      }
+
+      .add-to-cart:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+
+      .unavailable {
+        opacity: 0.7;
+      }
+
+      .unavailable-badge {
+        background-color: var(--danger);
+        color: white;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        margin-left: 0.5rem;
+      }
+
+      /* Cart Section - Mobile Optimized */
+      .cart-section {
+        background-color: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        border: 1px solid #ffd700;
+      }
+
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.2rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 1px solid #eee;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .cart-title {
+        font-size: 1.3rem;
+        color: var(--primary);
+      }
+
+      .cart-items {
+        margin-bottom: 1.2rem;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid #eee;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .item-info {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .item-name {
+        font-weight: 600;
+        margin-right: 0.8rem;
+        font-size: 0.95rem;
+      }
+
+      .item-quantity {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+      }
+
+      .quantity-btn {
+        background-color: #f1f1f1;
+        border: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        font-size: 0.9rem;
+      }
+
+      .quantity-btn:hover {
+        background-color: #e0e0e0;
+      }
+
+      .quantity {
+        margin: 0 0.6rem;
+        font-weight: 600;
+        min-width: 20px;
+        text-align: center;
+      }
+
+      .item-total {
+        font-weight: 600;
+        color: var(--primary);
+        font-size: 0.95rem;
+        min-width: 80px;
+        text-align: right;
+      }
+
+      .remove-item {
+        color: var(--danger);
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin-left: 0.8rem;
+        font-size: 1.1rem;
+        padding: 0.3rem;
+      }
+
+      .remove-item:hover {
+        color: #9a1c1c;
+      }
+
+      .cart-summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 2px solid #eee;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .cart-total {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .checkout-btn {
+        background-color: var(--success);
+        color: white;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 4px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        font-size: 1rem;
+        min-width: 160px;
+      }
+
+      .checkout-btn:hover {
+        background-color: #1e7a1e;
+      }
+
+      .empty-cart {
+        text-align: center;
+        padding: 2rem 1rem;
+        color: #666;
+      }
+
+      .empty-cart i {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #ddd;
+      }
+
+      /* UPI Payment Modal - FIXED ALIGNMENT */
+      .payment-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        padding: 1rem;
+      }
+
+      .payment-modal.active {
+        display: flex;
+      }
+
+      .upi-payment-section {
+        background-color: white;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        border: 1px solid #ffd700;
+        animation: modalAppear 0.3s ease-out;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      @keyframes modalAppear {
+        from {
+          opacity: 0;
+          transform: translateY(-20px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .payment-header {
+        background-color: var(--primary);
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+        position: relative;
+      }
+
+      .payment-header h2 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .payment-header p {
+        opacity: 0.9;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.3s;
+      }
+
+      .close-modal:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .payment-form {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .form-group label::after {
+        content: " *";
+        color: var(--danger);
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      .form-control.error {
+        border-color: var(--danger);
+      }
+
+      .error-message {
+        color: var(--danger);
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+        display: none;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      .amount-summary {
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        padding: 1.2rem;
+        margin: 1.5rem 0;
+      }
+
+      .amount-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.8rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 1px solid #eee;
+      }
+
+      .amount-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .amount-total {
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--primary);
+      }
+
+      .upi-section {
+        text-align: center;
+        margin: 1.5rem 0;
+        padding: 1.5rem;
+        background-color: #f0f8ff;
+        border-radius: 8px;
+        border: 1px dashed #4a90e2;
+      }
+
+      .upi-id {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 1rem 0;
+        padding: 0.8rem;
+        background-color: white;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        word-break: break-all;
+      }
+
+      .upi-note {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 0.5rem;
+      }
+
+      .pay-btn {
+        display: block;
+        width: 100%;
+        background-color: var(--success);
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin-top: 1.5rem;
+      }
+
+      .pay-btn:hover {
+        background-color: #1e7a1e;
+      }
+
+      .pay-btn:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+
+      .payment-footer {
+        text-align: center;
+        padding: 1rem;
+        color: #666;
+        font-size: 0.9rem;
+        border-top: 1px solid #eee;
+        margin-top: 1.5rem;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 1rem;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .back-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Success Section */
+      .success-section {
+        background-color: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        display: none;
+        border: 1px solid #ffd700;
+        text-align: center;
+      }
+
+      .success-section.active {
+        display: block;
+      }
+
+      .success-icon {
+        font-size: 4rem;
+        color: var(--success);
+        margin-bottom: 1rem;
+      }
+
+      .success-actions {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* Footer - Mobile Optimized */
+      footer {
+        background-color: var(--primary);
+        color: white;
+        padding: 2rem 0 1.5rem;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .footer-section {
+        flex: 1;
+        min-width: 250px;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-section h3 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+      }
+
+      .footer-section h3:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--secondary);
+      }
+
+      .footer-section p {
+        margin-bottom: 0.8rem;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 0.6rem;
+      }
+
+      .footer-section ul li a {
+        color: #ddd;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-size: 0.9rem;
+      }
+
+      .footer-section ul li a:hover {
+        color: var(--secondary);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .social-links a {
+        color: white;
+        font-size: 1.1rem;
+        transition: color 0.3s;
+        padding: 0.5rem;
+      }
+
+      .social-links a:hover {
+        color: var(--secondary);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+      }
+
+      /* Kolam Design Element */
+      .kolam {
+        text-align: center;
+        margin: 1.5rem 0;
+      }
+
+      .kolam-design {
+        display: inline-block;
+        width: 80px;
+        height: 80px;
+        background: radial-gradient(circle, var(--primary) 10%, transparent 10%),
+          radial-gradient(circle, var(--secondary) 10%, transparent 10%);
+        background-size: 25px 25px;
+        background-position: 0 0, 12px 12px;
+        border-radius: 50%;
+      }
+
+      /* Mobile-Specific Improvements */
+      .mobile-only {
+        display: none;
+      }
+
+      .desktop-only {
+        display: block;
+      }
+
+      /* Touch-friendly improvements */
+      @media (hover: none) {
+        .menu-item:hover {
+          transform: none;
+        }
+
+        .btn:hover,
+        .add-to-cart:hover,
+        .checkout-btn:hover,
+        .pay-btn:hover {
+          transform: scale(0.98);
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .container {
+          width: 98%;
+          padding: 0 8px;
+        }
+
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .logo {
+          margin-bottom: 0.5rem;
+          font-size: 1.3rem;
+          flex-direction: column;
+          gap: 5px;
+        }
+
+        /* Adjusted logo size for mobile */
+        .logo-img {
+          height: 60px; /* Increased from 50px */
+        }
+
+        nav {
+          width: 100%;
+        }
+
+        .nav-toggle {
+          display: block;
+          position: absolute;
+          top: 1rem;
+          right: 1rem;
+        }
+
+        nav ul {
+          flex-direction: column;
+          display: none;
+          width: 100%;
+          background: var(--primary);
+          position: absolute;
+          top: 100%;
+          left: 0;
+          padding: 1rem;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        nav ul.show {
+          display: flex;
+        }
+
+        nav ul li {
+          margin: 0.3rem 0;
+          width: 100%;
+          text-align: center;
+        }
+
+        nav ul li a {
+          display: block;
+          padding: 0.8rem;
+          border-radius: 4px;
+        }
+
+        .hero {
+          padding: 2rem 0;
+        }
+
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .hero p {
+          font-size: 0.95rem;
+        }
+
+        .menu-items {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+
+        .menu-categories {
+          justify-content: flex-start;
+          overflow-x: auto;
+          padding-bottom: 0.5rem;
+          margin-bottom: 1rem;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .category-btn {
+          flex-shrink: 0;
+        }
+
+        .cart-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.8rem;
+        }
+
+        .item-info {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .item-quantity {
+          margin-left: 0;
+        }
+
+        .cart-summary {
+          flex-direction: column;
+          align-items: stretch;
+          text-align: center;
+        }
+
+        .form-row {
+          flex-direction: column;
+          gap: 0;
+        }
+
+        .form-row .form-group {
+          min-width: 100%;
+        }
+
+        .footer-content {
+          flex-direction: column;
+        }
+
+        .footer-section {
+          min-width: 100%;
+        }
+
+        .mobile-only {
+          display: block;
+        }
+
+        .desktop-only {
+          display: none;
+        }
+
+        /* Improve touch targets */
+        .btn,
+        .add-to-cart,
+        .checkout-btn,
+        .pay-btn,
+        .quantity-btn {
+          min-height: 44px;
+        }
+
+        .category-btn,
+        nav ul li a {
+          min-height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .upi-id {
+          font-size: 1.1rem;
+        }
+
+        .success-actions {
+          flex-direction: column;
+        }
+
+        /* Payment modal improvements for mobile */
+        .payment-modal {
+          padding: 0.5rem;
+        }
+
+        .upi-payment-section {
+          max-height: 95vh;
+        }
+
+        .payment-form {
+          padding: 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 1.6rem;
+        }
+
+        .section-title {
+          font-size: 1.4rem;
+        }
+
+        .item-image {
+          height: 140px;
+        }
+
+        .item-details {
+          padding: 1rem;
+        }
+
+        .cart-section,
+        .success-section {
+          padding: 1.2rem;
+        }
+
+        .btn {
+          padding: 0.7rem 1.2rem;
+          font-size: 0.95rem;
+        }
+
+        .payment-form {
+          padding: 1rem;
+        }
+
+        .payment-header {
+          padding: 1.2rem;
+        }
+
+        .payment-header h2 {
+          font-size: 1.3rem;
+        }
+
+        .upi-section {
+          padding: 1rem;
+        }
+
+        .amount-summary {
+          padding: 1rem;
+        }
+
+        .logo {
+          font-size: 1.1rem;
+        }
+
+        /* Adjusted logo size for very small screens */
+        .logo-img {
+          height: 55px; /* Increased from 30px */
+        }
+      }
+
+      /* Very small devices */
+      @media (max-width: 360px) {
+        .container {
+          width: 100%;
+          padding: 0 5px;
+        }
+
+        .logo {
+          font-size: 1rem;
+        }
+
+        /* Adjusted logo size for very small screens */
+        .logo-img {
+          height: 50px; /* Increased from 28px */
+        }
+
+        .hero h1 {
+          font-size: 1.4rem;
+        }
+
+        .menu-items {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Landscape orientation improvements */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .hero {
+          padding: 1.5rem 0;
+        }
+
+        .hero h1 {
+          font-size: 1.5rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+          margin-bottom: 1rem;
+        }
+
+        .upi-payment-section {
+          max-height: 85vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <img 
+              src="Chettinad_Palace_Logo_-_Traditional_Design-removebg-preview.png" 
+              alt="Chettinad Palace Logo" 
+              class="logo-img"
+            >
+            <div class="logo-text">
+              <i class="fas fa-utensils"></i>
+              Chettinad Palace
+            </div>
+          </div>
+          <button class="nav-toggle" id="nav-toggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <nav>
+            <ul id="nav-menu">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#menu">Menu</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>Authentic Tamil Nadu Cuisine</h1>
+        <p>
+          Experience the rich flavors and aromatic spices of traditional Tamil
+          dishes, prepared with time-honored recipes and the finest ingredients.
+        </p>
+        <a href="#menu" class="btn">Explore Our Menu</a>
+      </div>
+    </section>
+
+    <!-- Kolam Design Element -->
+    <div class="kolam">
+      <div class="kolam-design"></div>
+    </div>
+
+    <!-- Menu Section -->
+    <section id="menu">
+      <div class="container">
+        <h2 class="section-title">Our Traditional Menu</h2>
+        <div class="menu-categories">
+          <button class="category-btn active" data-category="all">All</button>
+          <button class="category-btn" data-category="breakfast">
+            Breakfast
+          </button>
+          <button class="category-btn" data-category="main-course">
+            Main Course
+          </button>
+          <button class="category-btn" data-category="tiffin">Tiffin</button>
+          <button class="category-btn" data-category="sweets">Sweets</button>
+          <button class="category-btn" data-category="beverages">
+            Beverages
+          </button>
+        </div>
+        <div class="menu-items" id="menu-items-container">
+          <!-- Menu items will be dynamically added here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="container">
+      <div class="cart-section">
+        <div class="cart-header">
+          <h2 class="cart-title">Your Order</h2>
+          <span class="cart-count-text"
+            >Items: <span id="cart-items-count">0</span></span
+          >
+        </div>
+        <div class="cart-items" id="cart-items-container">
+          <div class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Your cart is empty</p>
+            <p>Add items from the menu to get started</p>
+          </div>
+        </div>
+        <div class="cart-summary" id="cart-summary" style="display: none">
+          <div class="cart-total">
+            Total: ₹<span id="cart-total-amount">0.00</span>
+          </div>
+          <button class="checkout-btn" id="checkout-btn">
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPI Payment Modal -->
+    <div class="payment-modal" id="payment-modal">
+      <div class="upi-payment-section">
+        <div class="payment-header">
+          <h2>Customer Details & Payment</h2>
+          <p>Complete your order with secure UPI payment</p>
+          <button class="close-modal" id="close-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <form class="payment-form" id="upi-payment-form">
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input
+              type="text"
+              id="full-name"
+              class="form-control"
+              placeholder="Enter your full name"
+              required
+            />
+            <div class="error-message" id="name-error">
+              Please enter your full name
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone-number">Phone Number</label>
+            <input
+              type="tel"
+              id="phone-number"
+              class="form-control"
+              placeholder="Enter your phone number"
+              required
+            />
+            <div class="error-message" id="phone-error">
+              Please enter a valid 10-digit phone number
+            </div>
+          </div>
+
+          <div class="amount-summary">
+            <div class="amount-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">₹0.00</span>
+            </div>
+            <div class="amount-row">
+              <span>GST (5%):</span>
+              <span id="gst">₹0.00</span>
+            </div>
+            <div class="amount-row amount-total">
+              <span>Total Amount:</span>
+              <span id="total">₹0.00</span>
+            </div>
+          </div>
+
+          <div class="upi-section">
+            <p>Pay using UPI to:</p>
+            <div class="upi-id">chettinad@oksbi</div>
+            <p class="upi-note">Use any UPI app to complete payment</p>
+          </div>
+
+          <button type="submit" class="pay-btn" id="pay-now-btn">
+            <i class="fas fa-lock"></i> Pay Now
+          </button>
+        </form>
+
+        <div class="payment-footer">
+          <p>Your payment is secure and encrypted</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Section -->
+    <section class="container">
+      <div class="success-section" id="success-section">
+        <div class="success-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>Payment Successful!</h2>
+        <p>Thank you for your order at Chettinad Palace</p>
+        <p>Your order has been confirmed and will be ready soon.</p>
+        <p>
+          <strong>Order Number: <span id="success-order-number"></span></strong>
+        </p>
+
+        <div class="success-actions">
+          <button class="btn" id="view-bill-btn">
+            <i class="fas fa-receipt"></i> View Bill
+          </button>
+          <button class="btn" id="new-order-btn">
+            <i class="fas fa-utensils"></i> Place New Order
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Chettinad Palace</h3>
+            <p>
+              Experience authentic Tamil Nadu cuisine with traditional flavors
+              and hospitality. Our chefs use time-honored recipes passed down
+              through generations.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h3>Contact Info</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> Mattu Ravi Nager, Thanjavur,
+              Tamil Nadu
+            </p>
+            <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+            <p><i class="fas fa-envelope"></i> info@chettinadpalace.com</p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#menu">Menu</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li><a href="#">Catering Services</a></li>
+              <li><a href="#">Special Events</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 Chettinad Palace. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // JSONBin Configuration
+      const JSONBIN_BIN_ID = "690f1e02ae596e708f4c2c99";
+      const JSONBIN_ORDERS_BIN_ID = "690f274043b1c97be9a09429";
+      const JSONBIN_API_KEY =
+        "$2a$10$bSY3nsH3anGgwE9wzcH2H.fiRvFsHUE2BfM8PB2TROvq201N.A6o.";
+
+      // Default menu items
+      const defaultMenuItems = [
+        {
+          id: 1,
+          name: "Masala Dosa",
+          category: "breakfast",
+          price: 120,
+          description:
+            "Crispy fermented crepe filled with spiced potatoes, served with sambar and chutney.",
+          image:
+            "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 2,
+          name: "Idli with Sambar",
+          category: "breakfast",
+          price: 80,
+          description:
+            "Steamed rice cakes served with lentil-based vegetable stew and coconut chutney.",
+          image:
+            "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 3,
+          name: "Pongal",
+          category: "breakfast",
+          price: 90,
+          description:
+            "Savory rice and lentil dish cooked with peppercorns, cumin and ginger.",
+          image:
+            "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 4,
+          name: "Chettinad Chicken",
+          category: "main-course",
+          price: 320,
+          description:
+            "Spicy chicken curry from the Chettinad region, known for its aromatic spices.",
+          image:
+            "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 5,
+          name: "Meen Kuzhambu",
+          category: "main-course",
+          price: 280,
+          description:
+            "Traditional Tamil fish curry in a tangy tamarind and spice base.",
+          image:
+            "https://images.unsplash.com/photo-1596797038530-2c107229654b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 6,
+          name: "Vegetable Biryani",
+          category: "main-course",
+          price: 180,
+          description:
+            "Fragrant rice dish cooked with mixed vegetables and aromatic spices.",
+          image:
+            "https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 7,
+          name: "Rasam",
+          category: "main-course",
+          price: 70,
+          description:
+            "Pepper-laced tamarind soup, typically served with rice.",
+          image:
+            "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 8,
+          name: "Medu Vada",
+          category: "tiffin",
+          price: 100,
+          description:
+            "Savory lentil doughnuts, crispy outside and soft inside.",
+          image:
+            "https://imgs.search.brave.com/vpvkzGGvaierqVjEBZA2CU9HgydrE1yMyOiCxmQdsNA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMjE1/OTYxODE5Mi9waG90/by9zb3V0aC1pbmRp/YW4tdmFkYS1tZWR1/LXZhZGEuanBnP3M9/NjEyeDYxMiZ3PTAm/az0yMCZjPTBDR1BE/bm1URE1RMUl0OUZi/b01iTnNqRmlTUzRR/RjRXVGxNQ3lGRUJa/d2s9",
+          status: "available",
+        },
+        {
+          id: 9,
+          name: "Uttapam",
+          category: "tiffin",
+          price: 110,
+          description:
+            "Thick pancake with toppings of onions, tomatoes and cilantro.",
+          image:
+            "https://images.unsplash.com/photo-1638949516121-6a62799d1e2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 10,
+          name: "Pongal (Sweet)",
+          category: "sweets",
+          price: 100,
+          description:
+            "Sweet version made with jaggery, ghee, cashews and raisins.",
+          image:
+            "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 11,
+          name: "Mysore Pak",
+          category: "sweets",
+          price: 150,
+          description: "Rich gram flour sweet cooked in ghee with sugar syrup.",
+          image:
+            "https://images.unsplash.com/photo-1603532648955-039310d9ed75?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 12,
+          name: "Filter Coffee",
+          category: "beverages",
+          price: 60,
+          description:
+            "Traditional South Indian coffee brewed with a metal filter.",
+          image:
+            "https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 13,
+          name: "Masala Chai",
+          category: "beverages",
+          price: 40,
+          description:
+            "Spiced tea with ginger, cardamom, and other aromatic spices.",
+          image:
+            "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+        {
+          id: 14,
+          name: "Neer Mor",
+          category: "beverages",
+          price: 50,
+          description:
+            "Traditional buttermilk seasoned with ginger, green chilies and curry leaves.",
+          image:
+            "https://images.unsplash.com/photo-1599757848314-88cc56deb8db?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          status: "available",
+        },
+      ];
+
+      // Cart state
+      let cart = [];
+      let currentCategory = "all";
+      let menuItems = [];
+      let currentOrderNumber = null;
+      let currentOrderData = null;
+      let lastMenuUpdateTime = localStorage.getItem("lastMenuUpdateTime") || 0;
+
+      // DOM Elements
+      const menuItemsContainer = document.getElementById(
+        "menu-items-container"
+      );
+      const cartItemsContainer = document.getElementById(
+        "cart-items-container"
+      );
+      const cartSummary = document.getElementById("cart-summary");
+      const cartItemsCount = document.getElementById("cart-items-count");
+      const cartTotalAmount = document.getElementById("cart-total-amount");
+      const cartCount = document.querySelector(".cart-count");
+      const categoryButtons = document.querySelectorAll(".category-btn");
+      const checkoutBtn = document.getElementById("checkout-btn");
+      const paymentModal = document.getElementById("payment-modal");
+      const closeModal = document.getElementById("close-modal");
+      const upiPaymentForm = document.getElementById("upi-payment-form");
+      const successSection = document.getElementById("success-section");
+      const successOrderNumber = document.getElementById(
+        "success-order-number"
+      );
+      const viewBillBtn = document.getElementById("view-bill-btn");
+      const newOrderBtn = document.getElementById("new-order-btn");
+
+      // Initialize the app
+      function init() {
+        menuItems = getMenuItems();
+        renderMenuItems();
+        setupEventListeners();
+        updateCart();
+        startMenuSync(); // Start auto-sync
+      }
+
+      // Function to get menu items from localStorage or JSONBin
+      function getMenuItems() {
+        const storedItems = localStorage.getItem("chettinadMenu");
+        if (storedItems) {
+          return JSON.parse(storedItems);
+        }
+        return defaultMenuItems;
+      }
+
+      // Auto-sync function to check for menu updates
+      function startMenuSync() {
+        // Check immediately on load
+        setTimeout(checkForMenuUpdates, 2000);
+
+        // Check every 10 seconds
+        setInterval(checkForMenuUpdates, 5000);
+
+        // Also listen for storage events (changes from other tabs)
+        window.addEventListener("storage", function (e) {
+          if (e.key === "chettinadMenu" && e.newValue) {
+            console.log("Menu update detected from another tab");
+            try {
+              menuItems = JSON.parse(e.newValue);
+              renderMenuItems();
+              showNotification("Menu updated from another session!", "success");
+            } catch (error) {
+              console.error("Error parsing updated menu:", error);
+            }
+          }
+        });
+      }
+
+      // Check for menu updates from JSONBin
+      async function checkForMenuUpdates() {
+        try {
+          const response = await fetch(
+            `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`,
+            {
+              headers: { "X-Master-Key": JSONBIN_API_KEY },
+            }
+          );
+
+          if (response.ok) {
+            const result = await response.json();
+            const cloudMenu = result.record || [];
+            const cloudUpdateTime = result.metadata?.updatedAt || Date.now();
+
+            // Check if cloud menu is newer than local
+            if (cloudUpdateTime > lastMenuUpdateTime) {
+              console.log("New menu update detected from cloud, refreshing...");
+              menuItems = cloudMenu;
+              localStorage.setItem("chettinadMenu", JSON.stringify(cloudMenu));
+              localStorage.setItem("lastMenuUpdateTime", cloudUpdateTime);
+              lastMenuUpdateTime = cloudUpdateTime;
+              renderMenuItems();
+              // showNotification("Menu updated with latest changes!", "success");
+            }
+          }
+        } catch (error) {
+          console.log("Error checking for menu updates:", error);
+        }
+      }
+
+      // Save order to JSONBin
+      async function saveOrderToJSONBin(order) {
+        try {
+          // First, get existing orders from JSONBin
+          const response = await fetch(
+            `https://api.jsonbin.io/v3/b/${JSONBIN_ORDERS_BIN_ID}/latest`,
+            {
+              headers: { "X-Master-Key": JSONBIN_API_KEY },
+            }
+          );
+
+          let existingOrders = [];
+          if (response.ok) {
+            const result = await response.json();
+            existingOrders = result.record?.orders || [];
+          }
+
+          // Add new order
+          existingOrders.push(order);
+
+          // Save back to JSONBin
+          const updateResponse = await fetch(
+            `https://api.jsonbin.io/v3/b/${JSONBIN_ORDERS_BIN_ID}`,
+            {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Master-Key": JSONBIN_API_KEY,
+              },
+              body: JSON.stringify({ orders: existingOrders }),
+            }
+          );
+
+          if (updateResponse.ok) {
+            console.log("Order saved to JSONBin successfully");
+            return true;
+          } else {
+            throw new Error("Failed to save to JSONBin");
+          }
+        } catch (error) {
+          console.log("JSONBin save failed:", error);
+          return false;
+        }
+      }
+
+      // Render menu items based on current category
+      function renderMenuItems() {
+        menuItemsContainer.innerHTML = "";
+
+        const filteredItems =
+          currentCategory === "all"
+            ? menuItems
+            : menuItems.filter((item) => item.category === currentCategory);
+
+        filteredItems.forEach((item) => {
+          const isAvailable = item.status === "available";
+          const menuItemElement = document.createElement("div");
+          menuItemElement.className = `menu-item ${
+            !isAvailable ? "unavailable" : ""
+          }`;
+          menuItemElement.innerHTML = `
+                <img src="${item.image}" alt="${item.name}" class="item-image">
+                <div class="item-details">
+                    <h3 class="item-title">${item.name} ${
+            !isAvailable
+              ? '<span class="unavailable-badge">Unavailable</span>'
+              : ""
+          }</h3>
+                    <p class="item-description">${item.description}</p>
+                    <div class="item-footer">
+                        <div class="item-price">₹${item.price}</div>
+                        <button class="add-to-cart" data-id="${item.id}" ${
+            !isAvailable ? "disabled" : ""
+          }>
+                            ${isAvailable ? "Add to Cart" : "Unavailable"}
+                        </button>
+                    </div>
+                </div>
+            `;
+          menuItemsContainer.appendChild(menuItemElement);
+        });
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        // Category buttons
+        categoryButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            categoryButtons.forEach((btn) => btn.classList.remove("active"));
+            button.classList.add("active");
+            currentCategory = button.getAttribute("data-category");
+            renderMenuItems();
+          });
+        });
+
+        // Add to cart buttons (delegated)
+        menuItemsContainer.addEventListener("click", (e) => {
+          if (e.target.classList.contains("add-to-cart")) {
+            const itemId = parseInt(e.target.getAttribute("data-id"));
+            addToCart(itemId);
+          }
+        });
+
+        // Cart item controls (delegated)
+        cartItemsContainer.addEventListener("click", (e) => {
+          let targetElement = e.target;
+
+          if (targetElement.tagName === "I") {
+            targetElement = targetElement.parentElement;
+          }
+
+          if (targetElement.classList.contains("increase-quantity")) {
+            const itemId = parseInt(targetElement.getAttribute("data-id"));
+            updateQuantity(itemId, 1);
+          } else if (targetElement.classList.contains("decrease-quantity")) {
+            const itemId = parseInt(targetElement.getAttribute("data-id"));
+            updateQuantity(itemId, -1);
+          } else if (targetElement.classList.contains("remove-item")) {
+            const itemId = parseInt(targetElement.getAttribute("data-id"));
+            removeFromCart(itemId);
+          }
+        });
+
+        // Checkout button
+        checkoutBtn.addEventListener("click", () => {
+          if (cart.length === 0) {
+            showNotification("Your cart is empty!");
+            return;
+          }
+          // Show UPI payment modal
+          paymentModal.classList.add("active");
+          // Update payment amounts
+          updatePaymentAmounts();
+        });
+
+        // Close modal button
+        closeModal.addEventListener("click", () => {
+          paymentModal.classList.remove("active");
+        });
+
+        // Close modal when clicking outside
+        paymentModal.addEventListener("click", (e) => {
+          if (e.target === paymentModal) {
+            paymentModal.classList.remove("active");
+          }
+        });
+
+        // UPI Payment form
+        upiPaymentForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          processUPIPayment();
+        });
+
+        // Input validation
+        document
+          .getElementById("full-name")
+          .addEventListener("input", function () {
+            validateName();
+          });
+
+        document
+          .getElementById("phone-number")
+          .addEventListener("input", function () {
+            validatePhone();
+          });
+
+        // View bill button
+        viewBillBtn.addEventListener("click", () => {
+          openBillInNewTab();
+        });
+
+        // New order button
+        newOrderBtn.addEventListener("click", () => {
+          cart = [];
+          updateCart();
+          successSection.classList.remove("active");
+          paymentModal.classList.remove("active");
+          document
+            .getElementById("menu")
+            .scrollIntoView({ behavior: "smooth" });
+          showNotification("New order started!");
+        });
+      }
+
+      // Add item to cart
+      function addToCart(itemId) {
+        const item = menuItems.find(
+          (menuItem) =>
+            menuItem.id === itemId && menuItem.status === "available"
+        );
+        if (!item) {
+          showNotification("This item is currently unavailable!");
+          return;
+        }
+
+        const existingItem = cart.find((cartItem) => cartItem.id === itemId);
+
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({
+            ...item,
+            quantity: 1,
+          });
+        }
+
+        updateCart();
+        showNotification(`${item.name} added to cart!`);
+      }
+
+      // Update item quantity in cart
+      function updateQuantity(itemId, change) {
+        const item = cart.find((cartItem) => cartItem.id === itemId);
+
+        if (item) {
+          item.quantity += change;
+
+          if (item.quantity <= 0) {
+            removeFromCart(itemId);
+          } else {
+            updateCart();
+          }
+        }
+      }
+
+      // Remove item from cart
+      function removeFromCart(itemId) {
+        cart = cart.filter((item) => item.id !== itemId);
+        updateCart();
+        showNotification("Item removed from cart!");
+      }
+
+      // Update cart UI
+      function updateCart() {
+        // Update cart count
+        const totalItems = cart.reduce(
+          (total, item) => total + item.quantity,
+          0
+        );
+        cartCount.textContent = totalItems;
+        cartItemsCount.textContent = totalItems;
+
+        // Update cart items
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 1rem; color: #ddd;"></i>
+                    <p>Your cart is empty</p>
+                    <p>Add items from the menu to get started</p>
+                </div>
+            `;
+          cartSummary.style.display = "none";
+        } else {
+          cartItemsContainer.innerHTML = "";
+          cart.forEach((item) => {
+            const cartItemElement = document.createElement("div");
+            cartItemElement.className = "cart-item";
+            cartItemElement.innerHTML = `
+                    <div class="item-info">
+                        <span class="item-name">${item.name}</span>
+                        <div class="item-quantity">
+                            <button class="quantity-btn decrease-quantity" data-id="${
+                              item.id
+                            }">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase-quantity" data-id="${
+                              item.id
+                            }">+</button>
+                        </div>
+                    </div>
+                    <div class="item-total">₹${(
+                      item.price * item.quantity
+                    ).toFixed(2)}</div>
+                    <button class="remove-item" data-id="${
+                      item.id
+                    }"><i class="fas fa-trash"></i></button>
+                `;
+            cartItemsContainer.appendChild(cartItemElement);
+          });
+          cartSummary.style.display = "flex";
+        }
+
+        // Update total
+        const totalAmount = cart.reduce(
+          (total, item) => total + item.price * item.quantity,
+          0
+        );
+        cartTotalAmount.textContent = totalAmount.toFixed(2);
+      }
+
+      // Update payment amounts
+      function updatePaymentAmounts() {
+        const subtotal = cart.reduce(
+          (total, item) => total + item.price * item.quantity,
+          0
+        );
+        const gst = subtotal * 0.05;
+        const total = subtotal + gst;
+
+        document.getElementById("subtotal").textContent = `₹${subtotal.toFixed(
+          2
+        )}`;
+        document.getElementById("gst").textContent = `₹${gst.toFixed(2)}`;
+        document.getElementById("total").textContent = `₹${total.toFixed(2)}`;
+      }
+
+      // Validate name field
+      function validateName() {
+        const nameInput = document.getElementById("full-name");
+        const nameError = document.getElementById("name-error");
+
+        if (nameInput.value.trim() === "") {
+          nameInput.classList.add("error");
+          nameError.classList.add("show");
+          return false;
+        } else {
+          nameInput.classList.remove("error");
+          nameError.classList.remove("show");
+          return true;
+        }
+      }
+
+      // Validate phone field
+      function validatePhone() {
+        const phoneInput = document.getElementById("phone-number");
+        const phoneError = document.getElementById("phone-error");
+        const phoneRegex = /^\d{10}$/;
+
+        if (!phoneRegex.test(phoneInput.value)) {
+          phoneInput.classList.add("error");
+          phoneError.classList.add("show");
+          return false;
+        } else {
+          phoneInput.classList.remove("error");
+          phoneError.classList.remove("show");
+          return true;
+        }
+      }
+
+      // Generate a unique 5-digit order number
+      function generateOrderNumber() {
+        const orderNum = Math.floor(10000 + Math.random() * 90000);
+        return orderNum.toString();
+      }
+
+      // Process UPI payment
+      async function processUPIPayment() {
+        const fullName = document.getElementById("full-name").value;
+        const phoneNumber = document.getElementById("phone-number").value;
+
+        // Validate inputs
+        const isNameValid = validateName();
+        const isPhoneValid = validatePhone();
+
+        if (!isNameValid || !isPhoneValid) {
+          showNotification("Please fix the errors in the form");
+          return;
+        }
+
+        // Show loading state
+        const payBtn = document.getElementById("pay-now-btn");
+        const originalText = payBtn.innerHTML;
+        payBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        payBtn.disabled = true;
+
+        // Generate a unique 5-digit order number
+        currentOrderNumber = generateOrderNumber();
+
+        // Simulate API call
+        setTimeout(async () => {
+          // Save order to localStorage AND JSONBin
+          currentOrderData = saveOrder(fullName, phoneNumber);
+
+          // Save to JSONBin
+          const jsonBinSuccess = await saveOrderToJSONBin(currentOrderData);
+
+          if (jsonBinSuccess) {
+            showNotification("Order saved to cloud successfully!", "success");
+          } else {
+            showNotification(
+              "Order saved locally (cloud update failed)",
+              "warning"
+            );
+          }
+
+          // Show success section
+          paymentModal.classList.remove("active");
+          successSection.classList.add("active");
+          successOrderNumber.textContent = currentOrderNumber;
+          successSection.scrollIntoView({ behavior: "smooth" });
+
+          // Reset form
+          document.getElementById("upi-payment-form").reset();
+          payBtn.innerHTML = originalText;
+          payBtn.disabled = false;
+
+          showNotification(
+            "✅ Order placed successfully! Order number: " + currentOrderNumber
+          );
+        }, 2000);
+      }
+
+      // Save order to localStorage
+      function saveOrder(fullName, phoneNumber) {
+        const orders = JSON.parse(
+          localStorage.getItem("chettinadOrders") || "[]"
+        );
+
+        const subtotal = cart.reduce(
+          (total, item) => total + item.price * item.quantity,
+          0
+        );
+        const gst = subtotal * 0.05;
+        const total = subtotal + gst;
+
+        const order = {
+          orderNumber: currentOrderNumber,
+          customerName: fullName,
+          customerMobile: phoneNumber,
+          items: cart.map((item) => ({
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity,
+          })),
+          subtotal: parseFloat(subtotal.toFixed(2)),
+          gst: parseFloat(gst.toFixed(2)),
+          total: parseFloat(total.toFixed(2)),
+          orderTime: new Date().toISOString(),
+          status: "pending",
+          paymentMethod: "UPI",
+          upiId: "chettinad@oksbi",
+        };
+
+        orders.push(order);
+        localStorage.setItem("chettinadOrders", JSON.stringify(orders));
+
+        return order;
+      }
+
+      // Open bill in new tab
+      function openBillInNewTab() {
+        const order = currentOrderData;
+
+        // Create URL parameters with order data
+        const orderDataString = encodeURIComponent(JSON.stringify(order));
+        const billUrl = `bill.html?order=${orderDataString}`;
+
+        // Open bill in new tab
+        window.open(billUrl, "_blank");
+      }
+
+      // Show notification
+      function showNotification(message, type = "success") {
+        // Remove any existing notifications
+        const existingNotifications = document.querySelectorAll(
+          ".custom-notification"
+        );
+        existingNotifications.forEach((notification) => notification.remove());
+
+        const notification = document.createElement("div");
+        notification.className = "custom-notification";
+        notification.style.position = "fixed";
+        notification.style.bottom = "20px";
+        notification.style.right = "20px";
+        notification.style.backgroundColor =
+          type === "success"
+            ? "var(--success)"
+            : type === "error"
+            ? "var(--danger)"
+            : "var(--warning)";
+        notification.style.color = "white";
+        notification.style.padding = "1rem 1.5rem";
+        notification.style.borderRadius = "4px";
+        notification.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+        notification.style.zIndex = "1000";
+        notification.style.fontWeight = "500";
+        notification.textContent = message;
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.remove();
+        }, 3000);
+      }
+
+      // Initialize the app when DOM is loaded
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>

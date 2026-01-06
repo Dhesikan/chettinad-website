@@ -1,0 +1,22 @@
+/restaurant-website/
+├── index.html (Customer facing - NO ADMIN LINKS)
+├── style.css
+├── script.js
+└── /admin-system/ (Separate folder)
+    ├── admin-login.html
+    ├── admin-panel.html
+    ├── admin-style.css
+    └── admin-script.js
+
+
+CHETTINAD2024
+
+STAFF123
+
+RESTAURANT456
+
+Masterkey:$2a$10$bSY3nsH3anGgwE9wzcH2H.fiRvFsHUE2BfM8PB2TROvq201N.A6o.
+
+bin id:690f1a4cae596e708f4c1de8 updated:690f1e02ae596e708f4c2c99
+
+forbill:690f274043b1c97be9a09429

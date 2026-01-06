@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chettinad Palace - Order Progress</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8b0000;
+            --secondary: #ffd700;
+            --accent: #228b22;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fffaf0 0%, #ffe4b5 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.1);
+            overflow: hidden;
+            border: 2px solid var(--secondary);
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .order-info {
+            background: #fff8dc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .progress-container {
+            margin: 30px 0;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .step-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-icon {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .step.completed .step-icon {
+            background: var(--accent);
+            color: white;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #a52a2a;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 100;
+        }
+
+        .notification-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .btn-notification {
+            background: var(--accent);
+            color: white;
+        }
+
+        .notification-status {
+            text-align: center;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .status-granted {
+            background: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🍛</span>
+                <h1>Chettinad Palace</h1>
+            </div>
+            <p>Authentic Tamil Nadu Cuisine</p>
+        </header>
+        
+        <div class="content">
+            <div class="order-info">
+                <div class="order-number">Order #CP2024-<span id="order-id">7824</span></div>
+                <div>Customer: <strong>Rajesh Kumar</strong></div>
+            </div>
+            
+            <!-- Notification Controls -->
+            <div class="notification-controls">
+                <button class="btn-notification" onclick="requestNotificationPermission()">
+                    🔔 Enable Notifications
+                </button>
+                <button class="btn-secondary" onclick="testNotification()">
+                    🔔 Test Notification
+                </button>
+            </div>
+            
+            <div id="notification-status" class="notification-status">
+                Click "Enable Notifications" to get food ready alerts
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-header">
+                    <div>Order Progress</div>
+                    <div><span id="progress-percent">0</span>%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                
+                <div class="progress-steps">
+                    <div class="step completed" id="step-1">
+                        <div class="step-icon">✓</div>
+                        <div>Order Received</div>
+                    </div>
+                    <div class="step" id="step-2">
+                        <div class="step-icon">🍳</div>
+                        <div>Cooking</div>
+                    </div>
+                    <div class="step" id="step-3">
+                        <div class="step-icon">🎉</div>
+                        <div>Ready</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn-primary" id="start-btn" onclick="startProgress()">
+                    ▶ Start Order Simulation
+                </button>
+                <button class="btn-secondary" onclick="resetProgress()">
+                    ↻ Reset
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        Your order is ready! Please proceed to the counter.
+    </div>
+
+    <script>
+        let progressInterval;
+        let currentProgress = 0;
+        const progressFill = document.getElementById('progress-fill');
+        const progressPercent = document.getElementById('progress-percent');
+        const notification = document.getElementById('notification');
+        const startBtn = document.getElementById('start-btn');
+        const notificationStatus = document.getElementById('notification-status');
+        
+        // Generate random order ID
+        document.getElementById('order-id').textContent = Math.floor(1000 + Math.random() * 9000);
+        
+        // Update notification status display
+        function updateNotificationStatus() {
+            if (!("Notification" in window)) {
+                notificationStatus.textContent = "❌ Notifications not supported";
+                return false;
+            }
+
+            switch(Notification.permission) {
+                case "granted":
+                    notificationStatus.textContent = "✅ Notifications enabled! You'll get bell alerts when food is ready!";
+                    notificationStatus.className = "notification-status status-granted";
+                    return true;
+                case "denied":
+                    notificationStatus.textContent = "❌ Notifications blocked";
+                    return false;
+                default:
+                    notificationStatus.textContent = "⚠️ Click 'Enable Notifications' to get food ready alerts";
+                    return false;
+            }
+        }
+        
+        // Request notification permission
+        function requestNotificationPermission() {
+            if (!("Notification" in window)) {
+                alert("This browser doesn't support notifications");
+                return;
+            }
+
+            Notification.requestPermission().then(permission => {
+                updateNotificationStatus();
+                if (permission === "granted") {
+                    showBrowserNotification(
+                        "🔔 Chettinad Palace",
+                        "You'll receive bell notifications when your food is ready!",
+                        true
+                    );
+                }
+            });
+        }
+        
+        // Play traditional bell sound
+        function playBellSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Bell sound frequencies
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(1200, audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(600, audioContext.currentTime + 0.2);
+                
+                // Volume envelope
+                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 2);
+                
+                oscillator.type = 'sine';
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 2);
+            } catch (error) {
+                console.log("Bell sound not available");
+            }
+        }
+        
+        // Show browser notification
+        function showBrowserNotification(title, message, playSound = false) {
+            if (Notification.permission !== "granted") return;
+            
+            const notification = new Notification(title, {
+                body: message,
+                icon: "https://cdn-icons-png.flaticon.com/512/5787/5787016.png",
+                requireInteraction: true
+            });
+            
+            if (playSound) {
+                playBellSound();
+            }
+            
+            // Auto-close after 5 seconds
+            setTimeout(() => {
+                notification.close();
+            }, 5000);
+        }
+        
+        // Test notification
+        function testNotification() {
+            if (Notification.permission !== "granted") {
+                alert("Please enable notifications first!");
+                return;
+            }
+            
+            showBrowserNotification(
+                "🔔 Test Notification",
+                "This is a test of the food ready notification system!",
+                true
+            );
+        }
+        
+        function startProgress() {
+            startBtn.disabled = true;
+            startBtn.textContent = "⏳ Processing...";
+            
+            currentProgress = 0;
+            updateProgressBar();
+            
+            progressInterval = setInterval(() => {
+                currentProgress += 1;
+                updateProgressBar();
+                
+                if (currentProgress >= 100) {
+                    clearInterval(progressInterval);
+                    completeOrder();
+                }
+            }, 100);
+        }
+        
+        function updateProgressBar() {
+            progressFill.style.width = `${currentProgress}%`;
+            progressPercent.textContent = currentProgress;
+            updateSteps();
+        }
+        
+        function updateSteps() {
+            const steps = [
+                { id: 'step-1', threshold: 0 },
+                { id: 'step-2', threshold: 33 },
+                { id: 'step-3', threshold: 100 }
+            ];
+            
+            steps.forEach((step, index) => {
+                const stepElement = document.getElementById(step.id);
+                
+                if (currentProgress >= step.threshold) {
+                    for (let i = 0; i < index; i++) {
+                        document.getElementById(steps[i].id).classList.add('completed');
+                        document.getElementById(steps[i].id).classList.remove('active');
+                    }
+                    
+                    stepElement.classList.add('active');
+                    stepElement.classList.remove('completed');
+                    
+                    if (currentProgress > step.threshold + 10) {
+                        stepElement.classList.add('completed');
+                        stepElement.classList.remove('active');
+                    }
+                }
+            });
+        }
+        
+        function completeOrder() {
+            // Show on-screen notification
+            notification.style.display = 'block';
+            notification.textContent = '🎉 Your order is ready! Please proceed to the counter.';
+            
+            // Show browser notification with bell sound
+            showBrowserNotification(
+                "🍛 Food Ready!",
+                "Your delicious Chettinad meal is ready for pickup!",
+                true
+            );
+            
+            startBtn.textContent = '✅ Order Complete';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 8000);
+        }
+        
+        function resetProgress() {
+            clearInterval(progressInterval);
+            currentProgress = 0;
+            updateProgressBar();
+            startBtn.disabled = false;
+            startBtn.textContent = '▶ Start Order Simulation';
+            notification.style.display = 'none';
+            
+            for (let i = 1; i <= 3; i++) {
+                const step = document.getElementById(`step-${i}`);
+                step.classList.remove('active', 'completed');
+            }
+            
+            document.getElementById('step-1').classList.add('completed');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgressBar();
+            updateNotificationStatus();
+            
+            if ("Notification" in window && Notification.permission === "default") {
+                // Auto-request permission after a delay
+                setTimeout(() => {
+                    requestNotificationPermission();
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
